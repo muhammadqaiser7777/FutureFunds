@@ -1,99 +1,85 @@
-<div class="loan-form-container">
-    <h2 class="form-title">Future Funds - Loan Application</h2>
-    <div class="progress-indicator">
-        Step {{ currentStep + 1 }} of {{ questions.length }}
-    </div>
-
-    <form (ngSubmit)="submitForm()" (keydown.enter)="onEnter($event)">
+    <form class="loan-form-container" (ngSubmit)="submitForm()" (keydown.enter)="onEnter($event)">
+        <h2 class="form-title">Future Funds - Loan Application</h2>
+        <div class="progress-indicator">
+            Section {{ currentSection + 1 }} of {{ sections.length }}
+        </div>
         <!-- Hidden input for LeadiD universal lead id (populated by script) -->
         <input type="hidden" name="universal_leadid" id="leadid_token" />
         <!-- Hidden input for TrustedForm cert URL (populated by script) -->
         <input type="hidden" name="xxTrustedFormCertUrl" id="xxTrustedFormCertUrl" />
-        <div class="question-box">
-            <h3 class="abc">{{ questions[currentStep].label }}</h3>
+        <div class="section-box">
+            <h3 class="section-title">{{ sections[currentSection].title }}</h3>
+            <div *ngFor="let question of sections[currentSection].questions; let i = index"
+                class="question-item"
+                [class.full-row]="i === sections[currentSection].questions.length - 1 && sections[currentSection].questions.length % 2 === 1">
+                <label class="question-label">{{ question.label }}</label>
 
-            <!-- Button options (when select has <= 12 options) -->
-            <div *ngIf="isButtonQuestion(currentStep)" class="button-options">
-                <button *ngFor="let option of questions[currentStep].options"
-                        type="button"
-                        (click)="selectOption(currentStep, option)"
-                        [class.selected]="answers[currentStep] === option"
+                <!-- Dropdown select -->
+                <select *ngIf="question.type === 'select'"
+                        [(ngModel)]="answers[getGlobalIndex(currentSection, i)]"
+                        class="input-field"
+                        [ngModelOptions]="{standalone: true}"
                         [disabled]="isSubmitting || isSubmitted">
-                    {{ option }}
-                </button>
+                    <option value="">Select...</option>
+                    <option *ngFor="let option of question.options" [value]="option">
+                        {{ option }}
+                    </option>
+                </select>
+
+                <!-- Next Pay Date date input with dynamic min/max -->
+                <input *ngIf="question.label === 'Next Pay Date'"
+                       type="date"
+                       class="input-field"
+                       [min]="getMinMaxNextPayDate().min"
+                       [max]="getMinMaxNextPayDate().max"
+                       [(ngModel)]="answers[getGlobalIndex(currentSection, i)]"
+                       [ngModelOptions]="{standalone: true}" />
+
+                <!-- Text inputs -->
+                <input
+                  *ngIf="['text','date','tel','email','password','number'].includes(question.inputType || question.type) && question.label !== 'Next Pay Date'"
+                  [type]="question.inputType || question.type"
+                  [(ngModel)]="answers[getGlobalIndex(currentSection, i)]"
+                  class="input-field"
+                  [placeholder]="question.placeholder || ''"
+                  [attr.maxlength]="question.maxLength ? question.maxLength : null"
+                  (input)="onFieldInput($event, getGlobalIndex(currentSection, i))"
+                  [ngModelOptions]="{standalone: true}"
+                  [disabled]="isSubmitting || isSubmitted ||
+                  (getGlobalIndex(currentSection, i) === ZIP_CODE_QUESTION_INDEX && isZipValidating)"
+                />
+
+                <!-- Terms & Conditions checkbox -->
+                <div *ngIf="question.type === 'checkbox'" class="terms-box">
+                    <label class="terms-label">
+                        <input type="checkbox" [(ngModel)]="answers[getGlobalIndex(currentSection, i)]" [ngModelOptions]="{standalone: true}" />
+                        <span>
+                            {{ TcpaText }} For more information, please see the
+                            <a routerLink="/privacy-policy" target="_blank">Privacy Policy</a>
+                            and the
+                            <a routerLink="/company-policy" target="_blank">Company Policy</a>.
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Date of Birth (dropdowns) -->
+                <div *ngIf="question.type === 'dob'" class="dob-fields">
+                    <select [(ngModel)]="dobAnswer.dobMonth" [ngModelOptions]="{standalone: true}" (change)="onDobMonthChange()">
+                        <option value="">MM</option>
+                        <option *ngFor="let m of months" [value]="m">{{ m }}</option>
+                    </select>
+                    <select [(ngModel)]="dobAnswer.dobDay" [ngModelOptions]="{standalone: true}">
+                        <option value="">DD</option>
+                        <option *ngFor="let d of days" [value]="d">{{ d }}</option>
+                    </select>
+                    <select [(ngModel)]="dobAnswer.dobYear" [ngModelOptions]="{standalone: true}" (change)="onDobYearChange()">
+                        <option value="">YYYY</option>
+                        <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+                    </select>
+                    <br><br>
+                    <div class="error" *ngIf="dobError">{{ dobError }}</div>
+                </div>
             </div>
-
-            <!-- Dropdown select -->
-            <select *ngIf="questions[currentStep].type === 'select' && !isButtonQuestion(currentStep)"
-                    [(ngModel)]="answers[currentStep]"
-                    class="input-field"
-                    [ngModelOptions]="{standalone: true}"
-                    [disabled]="isSubmitting || isSubmitted">
-                <option value="">Select...</option>
-                <option *ngFor="let option of questions[currentStep].options" [value]="option">
-                    {{ option }}
-                </option>
-            </select>
-
-            <!-- Next Pay Date date input with dynamic min/max -->
-            <input *ngIf="questions[currentStep].label === 'Next Pay Date'"
-                   type="date"
-                   class="input-field"
-                   [min]="getMinMaxNextPayDate().min"
-                   [max]="getMinMaxNextPayDate().max"
-                   [(ngModel)]="answers[currentStep]"
-                   [ngModelOptions]="{standalone: true}" />
-
-<input 
-  *ngIf="['text','date','tel','email','password','number']
-        .includes(questions[currentStep].inputType || questions[currentStep].type)
-        && questions[currentStep].label !== 'Next Pay Date'"
-        [type]="questions[currentStep].inputType || questions[currentStep].type"
-        [(ngModel)]="answers[currentStep]"
-        class="input-field"
-        [placeholder]="questions[currentStep].placeholder || ''"
-        [attr.maxlength]="questions[currentStep].maxLength ? questions[currentStep].maxLength : null"
-        (input)="onFieldInput($event)"
-        [ngModelOptions]="{standalone: true}"
-        [disabled]="isSubmitting || isSubmitted || 
-        (currentStep === ZIP_CODE_QUESTION_INDEX && isZipValidating)" 
-/>
-
-
-            <!-- Terms & Conditions checkbox as last question -->
-            <div *ngIf="questions[currentStep].type === 'checkbox'" class="terms-box">
-                <label class="terms-label">
-                    <input type="checkbox" [(ngModel)]="answers[currentStep]" [ngModelOptions]="{standalone: true}" />
-                    <span>
-                        {{ TcpaText }} For more information, please see the
-                        <a routerLink="/privacy-policy" target="_blank">Privacy Policy</a>
-                        and the
-                        <a routerLink="/company-policy" target="_blank">Company Policy</a>.
-                    </span>
-                </label>
-            </div>
-
-
-
-
-            <!-- Birthday with MM/DD/YYYY -->
-<!-- Date of Birth (dropdowns) -->
-<div *ngIf="questions[currentStep].type === 'dob'" class="dob-fields">
-    <select [(ngModel)]="dobAnswer.dobMonth" [ngModelOptions]="{standalone: true}" (change)="onDobMonthChange()">
-        <option value="">MM</option>
-        <option *ngFor="let m of months" [value]="m">{{ m }}</option>
-    </select>
-    <select [(ngModel)]="dobAnswer.dobDay" [ngModelOptions]="{standalone: true}">
-        <option value="">DD</option>
-        <option *ngFor="let d of days" [value]="d">{{ d }}</option>
-    </select>
-    <select [(ngModel)]="dobAnswer.dobYear" [ngModelOptions]="{standalone: true}" (change)="onDobYearChange()">
-        <option value="">YYYY</option>
-        <option *ngFor="let y of years" [value]="y">{{ y }}</option>
-    </select>
-    <br><br>
-  <div class="error" *ngIf="dobError">{{ dobError }}</div>
-</div>
 
             <!-- Error message -->
             <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
@@ -101,11 +87,11 @@
         </div>
 
         <!-- Navigation buttons -->
-        <div class="form-nav">
+        <div class="form-nav" [class]="'nav-' + (currentSection === 0 ? 'single' : 'multi')">
             <!-- Prev button -->
             <button class="btn prev-btn" type="button"
-                    *ngIf="currentStep > 0"
-                    (click)="prevStep()"
+                    *ngIf="currentSection > 0"
+                    (click)="prevSection()"
                     [disabled]="isSubmitting || isSubmitted || isZipValidating">
                 <div class="icon-stack">
                     <!-- Prev SVGs -->
@@ -126,8 +112,8 @@
 
             <!-- Next button -->
             <button class="btn next-btn" type="button"
-                    *ngIf="currentStep < questions.length - 1"
-                    (click)="nextStep()"
+                    *ngIf="currentSection < sections.length - 1"
+                    (click)="nextSection()"
                     [disabled]="isSubmitting || isSubmitted || isZipValidating || isCountryValidating">
                 <span *ngIf="!isZipValidating && !isCountryValidating">
                     <div class="icon-stack">
@@ -148,7 +134,7 @@
 
             <!-- Submit button -->
             <button class="btn submit-btn" type="submit"
-                    *ngIf="currentStep === questions.length - 1"
+                    *ngIf="currentSection === sections.length - 1"
                     [disabled]="isSubmitting || isSubmitted || !isUSCitizen">
                 <span *ngIf="!isSubmitting">
                     <div class="icon-stack">
@@ -172,3 +158,4 @@
             <p class="popup-message">Your application has been successfully submitted. We will be in touch shortly.</p>
             <button class="popup-ok-btn" (click)="resetForm()">OK</button>
         </div>
+    </div>

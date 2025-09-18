@@ -9,12 +9,12 @@
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 10px;
-  color: #0e975c; /* Dark Green */
+  color: #274c77; /* Dark blue */
 }
 
 .tagline p {
   font-size: 1.2rem;
-  color: #4C6666; /* Teal Gray */
+  color: #6096ba; /* Medium blue */
   margin-bottom: 40px;
 }
 
@@ -34,7 +34,7 @@
 
 .info-label {
   font-weight: bold;
-  color: #396C40; /* Green accent */
+  color: #274c77; /* Dark blue */
   text-align: left;
 }
 
@@ -45,10 +45,10 @@
 
 .info-data a {
   text-decoration: none;
-  color: #0e975c;
+  color: #274c77;
   font-weight: 500;
 }
 
 .info-data a:hover {
-  color: #fda900; /* Yellow/Orange highlight */
+  color: #a3cef1; /* Light blue highlight */
 }

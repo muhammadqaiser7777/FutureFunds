@@ -189,229 +189,242 @@ export class Loans implements OnInit {
     340
   ];
 
-  questions = [
-  // ------------------ Loan Details ------------------
-  {
-    label: 'How much do you want to borrow?',
-    type: 'select',
-    options: [
-      '40000 - 50000',
-      '30000 - 40000',
-      '25000 - 30000',
-      '20000 - 25000',
-      '15000 - 20000',
-      '10000 - 15000',
-      '5000 - 10000',
-      '2500 - 5000',
-      '1000 - 2500',
-      '500 - 1000',
-      '100 - 500'
-    ]
-  },
-  {
-    label: 'Purpose of Loan?',
-    type: 'select',
-    options: [
-      'Auto Repair',
-      'Business Expense',
-      'Debt Consolidation',
-      'Medical Bills',
-      'Home Improvement',
-      'Education Expenses',
-      'Emergency Expense',
-      'Vacation / Travel',
-      'Wedding / Special Event',
-      'Moving or Relocation',
-      'Rent / Mortgage Assistance',
-      'Appliance or Furniture Purchase',
-      'Credit Card Payoff',
-      'Other Personal Use'
-    ]
-  },
-  {
-    label: 'What is your credit score range?',
-    type: 'select',
-    options: [
-      'Excellent (720+)',
-      'Good (690 - 719)',
-      'Fair (630 - 689)',
-      'Poor (below 629)',
-      'I don’t know'
-    ]
-  },
+  sections = [
+    {
+      title: 'Loan Details',
+      questions: [
+        {
+          label: 'How much do you want to borrow?',
+          type: 'select',
+          options: [
+            '40000 - 50000',
+            '30000 - 40000',
+            '25000 - 30000',
+            '20000 - 25000',
+            '15000 - 20000',
+            '10000 - 15000',
+            '5000 - 10000',
+            '2500 - 5000',
+            '1000 - 2500',
+            '500 - 1000',
+            '100 - 500'
+          ]
+        },
+        {
+          label: 'Purpose of Loan?',
+          type: 'select',
+          options: [
+            'Auto Repair',
+            'Business Expense',
+            'Debt Consolidation',
+            'Medical Bills',
+            'Home Improvement',
+            'Education Expenses',
+            'Emergency Expense',
+            'Vacation / Travel',
+            'Wedding / Special Event',
+            'Moving or Relocation',
+            'Rent / Mortgage Assistance',
+            'Appliance or Furniture Purchase',
+            'Credit Card Payoff',
+            'Other Personal Use'
+          ]
+        },
+        {
+          label: 'What is your credit score range?',
+          type: 'select',
+          options: [
+            'Excellent (720+)',
+            'Good (690 - 719)',
+            'Fair (630 - 689)',
+            'Poor (below 629)',
+            'I don\'t know'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'Financial Details',
+      questions: [
+        {
+          label: 'What is your Source of Income?',
+          type: 'select',
+          options: ['Benefits', 'Disability', 'Job Income', 'Military', 'Pension', 'Self Employed', 'Social Security']
+        },
+        { label: 'Job Title', type: 'text', placeholder: 'e.g. Sales Person' },
+        { label: 'Employer Name', type: 'text', placeholder: 'e.g. Walmart' },
+        {
+          label: 'Time Employed',
+          type: 'select',
+          options: [
+            '1 month',
+            '3 months',
+            '6 months',
+            '9 months',
+            '1 year',
+            '1-2 years',
+            '3-4 years',
+            '4-5 years',
+            '5-10 years',
+            '10-15 years',
+            '15-20 years',
+            '20-25 years',
+            '25-30 years',
+            '30+ years'
+          ]
+        },
+        { label: 'Pay Frequency', type: 'select', options: ['Weekly', 'Bi-Weekly', 'Monthly', 'Semi-Monthly'] },
+        { label: 'Next Pay Date', type: 'date' },
+        {
+          label: 'What is your monthly income?',
+          type: 'select',
+          options: [
+            '$0 - $1,000',
+            '$1,001 - $2,000',
+            '$2,001 - $3,000',
+            '$3,001 - $4,000',
+            '$4,001 - $5,000',
+            '$5,001 - $6,000',
+            '$6,001 - $7,000',
+            '$7,001 - $8,000',
+            '$8,001 - $10,000',
+            '$10,001+'
+          ]
+        },
+        {
+          label: 'Unsecured Debt',
+          type: 'select',
+          options: ['Less than 10K', '15K', '20K', '20K +']
+        },
+        { label: 'Bank Name', type: 'text', placeholder: 'e.g. Bank of America' },
+        { label: 'Direct Deposit', type: 'select', options: ['Yes', 'No'] },
+        { label: 'ABA Routing Number', type: 'text', placeholder: 'e.g. 123456789', maxLength: 9 },
+        { label: 'Bank Account Number', type: 'text', placeholder: 'e.g. 1234567890123456', maxLength: 17 },
+        {
+          label: 'Account Type',
+          type: 'select',
+          options: ['Checking', 'Savings', 'Business', 'Other']
+        },
+        {
+          label: 'Time of Account at Bank',
+          type: 'select',
+          options: [
+            '1 month',
+            '3 months',
+            '6 months',
+            '9 months',
+            '1 year',
+            '1-2 years',
+            '3-4 years',
+            '4-5 years',
+            '5-10 years',
+            '10-15 years',
+            '15-20 years',
+            '20-25 years',
+            '25-30 years',
+            '30+ years'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'Personal Details',
+      questions: [
+        { label: 'Legal First Name', type: 'text', placeholder: 'e.g. John' },
+        { label: 'Legal Last Name', type: 'text', placeholder: 'e.g. Smith' },
+        { label: 'Date of Birth', type: 'dob' },
+        {
+          label: 'Phone Number (10 digits without +1)',
+          type: 'text',
+          inputType: 'tel',
+          placeholder: 'e.g. 1234567890',
+          maxLength: 10
+        },
+        { label: 'Email Address', type: 'email', placeholder: 'e.g. example@gmail.com' },
+        { label: 'Last 4 digits of Social Security Number (SSN)', type: 'password', placeholder: 'e.g. 1234', maxLength: 4 },
+        {
+          label: 'What is your State?',
+          type: 'select',
+          options: [
+            'Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia',
+            'Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland',
+            'Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada',
+            'New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma',
+            'Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah',
+            'Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming','Puerto Rico','District of Columbia','U.S. Virgin Islands'
+          ]
+        },
+        { label: 'What is your Zip Code?', type: 'text', inputType: 'number', placeholder: 'e.g., 12345 or 12345-6789' },
+        { label: 'What is your City?', type: 'text', inputType: 'text', placeholder: 'e.g., Los Angeles' },
+        { label: 'What is your Street Address?', type: 'text', inputType: 'text', placeholder: 'e.g., 123 ABC Street' },
+        {
+          label: 'How long have you lived at this address?',
+          type: 'select',
+          options: [
+            '1 month',
+            '3 months',
+            '6 months',
+            '9 months',
+            '1 year',
+            '1-2 years',
+            '3-4 years',
+            '4-5 years',
+            '5-10 years',
+            '10-15 years',
+            '15-20 years',
+            '20-25 years',
+            '25-30 years',
+            '30+ years'
+          ]
+        },
+        {
+          label: 'Home Ownership Status',
+          type: 'select',
+          options: ['Rent', 'Own with Mortgage', 'Own Free & Clear']
+        },
+        {
+          label: 'Car Ownership Status',
+          type: 'select',
+          options: ['Own Free & Clear', 'Own with Loan/Lease', 'No Car']
+        },
+        {
+          label: 'License State',
+          type: 'select',
+          options: [
+            'Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia',
+            'Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland',
+            'Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada',
+            'New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma',
+            'Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah',
+            'Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming','Puerto Rico','District of Columbia','U.S. Virgin Islands'
+          ]
+        },
+        { label: 'License Number', type: 'text', placeholder: 'e.g. S123-4567-8901', maxLength: 20},
+        { label: 'ID Number', type: 'text', placeholder: 'e.g. A1234567', maxLength:20 },
+        { label: 'Active Military', type: 'select', options: ['YES', 'NO'] }
+      ]
+    },
+    {
+      title: 'Agreement',
+      questions: [
+        {label: 'Best Time to Contact You', type: 'select', options: [
+          'Morning',
+          'Afternoon',
+          'Evening',
+          'Anytime'
+        ]},
+        { label: 'User Terms & Conditions', type: 'checkbox' }
+      ]
+    }
+  ];
 
-  // ------------------ Personal Information ------------------
-  { label: 'Legal First Name', type: 'text', placeholder: 'e.g. John' },
-  { label: 'Legal Last Name', type: 'text', placeholder: 'e.g. Smith' },
-  { label: 'Date of Birth', type: 'dob' },
-  {
-    label: 'Phone Number (10 digits without +1)',
-    type: 'text',
-    inputType: 'tel',
-    placeholder: 'e.g. 1234567890',
-    maxLength: 10
-  },
-  { label: 'Email Address', type: 'email', placeholder: 'e.g. example@gmail.com' },
-  { label: 'Last 4 digits of Social Security Number (SSN)', type: 'password', placeholder: 'e.g. 1234', maxLength: 4 },
-
-  // ------------------ Address & Residency ------------------
-  {
-    label: 'What is your State?',
-    type: 'select',
-    options: [
-      'Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia',
-      'Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland',
-      'Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada',
-      'New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma',
-      'Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah',
-      'Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming','Puerto Rico','District of Columbia','U.S. Virgin Islands'
-    ]
-  },
-  { label: 'What is your Zip Code?', type: 'text', inputType: 'number', placeholder: 'e.g., 12345 or 12345-6789' },
-  { label: 'What is your City?', type: 'text', inputType: 'text', placeholder: 'e.g., Los Angeles' },
-  { label: 'What is your Street Address?', type: 'text', inputType: 'text', placeholder: 'e.g., 123 ABC Street' },
-  {
-    label: 'How long have you lived at this address?',
-    type: 'select',
-    options: [
-      '1 month',
-      '3 months',
-      '6 months',
-      '9 months',
-      '1 year',
-      '1-2 years',
-      '3-4 years',
-      '4-5 years',
-      '5-10 years',
-      '10-15 years',
-      '15-20 years',
-      '20-25 years',
-      '25-30 years',
-      '30+ years'
-    ]
-  },
-  {
-    label: 'Home Ownership Status',
-    type: 'select',
-    options: ['Rent', 'Own with Mortgage', 'Own Free & Clear']
-  },
-  {
-    label: 'Car Ownership Status',
-    type: 'select',
-    options: ['Own Free & Clear', 'Own with Loan/Lease', 'No Car']
-  },
-
-  // ------------------ Identity Verification ------------------
-  {
-    label: 'License State',
-    type: 'select',
-    options: [
-      'Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia',
-      'Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland',
-      'Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada',
-      'New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma',
-      'Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah',
-      'Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming','Puerto Rico','District of Columbia','U.S. Virgin Islands'
-    ]
-  },
-  { label: 'License Number', type: 'text', placeholder: 'e.g. S123-4567-8901', maxLength: 20},
-  { label: 'ID Number', type: 'text', placeholder: 'e.g. A1234567', maxLength:20 },
-  { label: 'Active Military', type: 'select', options: ['YES', 'NO'] },
-
-  // ------------------ Employment & Income ------------------
-  {
-    label: 'What is your Source of Income?',
-    type: 'select',
-    options: ['Benefits', 'Disability', 'Job Income', 'Military', 'Pension', 'Self Employed', 'Social Security']
-  },
-  { label: 'Job Title', type: 'text', placeholder: 'e.g. Sales Person' },
-  { label: 'Employer Name', type: 'text', placeholder: 'e.g. Walmart' },
-  {
-    label: 'Time Employed',
-    type: 'select',
-    options: [
-      '1 month',
-      '3 months',
-      '6 months',
-      '9 months',
-      '1 year',
-      '1-2 years',
-      '3-4 years',
-      '4-5 years',
-      '5-10 years',
-      '10-15 years',
-      '15-20 years',
-      '20-25 years',
-      '25-30 years',
-      '30+ years'
-    ]
-  },
-  { label: 'Pay Frequency', type: 'select', options: ['Weekly', 'Bi-Weekly', 'Monthly', 'Semi-Monthly'] },
-  { label: 'Next Pay Date', type: 'date' },
-  {
-    label: 'What is your monthly income?',
-    type: 'select',
-    options: [
-      '$0 - $1,000',
-      '$1,001 - $2,000',
-      '$2,001 - $3,000',
-      '$3,001 - $4,000',
-      '$4,001 - $5,000',
-      '$5,001 - $6,000',
-      '$6,001 - $7,000',
-      '$7,001 - $8,000',
-      '$8,001 - $10,000',
-      '$10,001+'
-    ]
-  },
-  {
-    label: 'Unsecured Debt',
-    type: 'select',
-    options: ['Less than 10K', '15K', '20K', '20K +']
-  },
-
-  // ------------------ Banking Information ------------------
-  { label: 'Bank Name', type: 'text', placeholder: 'e.g. Bank of America' },
-  { label: 'Direct Deposit', type: 'select', options: ['Yes', 'No'] },
-  { label: 'ABA Routing Number', type: 'text', placeholder: 'e.g. 123456789', maxLength: 9 },
-  { label: 'Bank Account Number', type: 'text', placeholder: 'e.g. 1234567890123456', maxLength: 17 },
-  {
-    label: 'Account Type',
-    type: 'select',
-    options: ['Checking', 'Savings', 'Business', 'Other']
-  },
-  {
-    label: 'Time of Account at Bank',
-    type: 'select',
-    options: [
-      '1 month',
-      '3 months',
-      '6 months',
-      '9 months',
-      '1 year',
-      '1-2 years',
-      '3-4 years',
-      '4-5 years',
-      '5-10 years',
-      '10-15 years',
-      '15-20 years',
-      '20-25 years',
-      '25-30 years',
-      '30+ years'
-    ]
-  },
-  {label: 'Best Time to Contact You', type: 'select', options: [
-    'Morning',
-    'Afternoon',
-    'Evening',
-    'Anytime'
-  ]},
-  // ------------------ Agreement ------------------
-  { label: 'User Terms & Conditions', type: 'checkbox' }
-];
+  // Flatten questions for backward compatibility
+  get questions() {
+    return this.sections.flatMap(section => section.questions);
+  }
 
 
-  currentStep = 0;
+  currentSection = 0;
   answers: any[] = [];
   errorMessage: string = '';
   private ipAddress: string | null = null;
@@ -423,17 +436,22 @@ export class Loans implements OnInit {
   isUSCitizen = true;
   countryErrorMessage = '';
 
-  public readonly DOB_QUESTION_INDEX = 5;
-  private readonly PHONE_QUESTION_INDEX = 6;
-  private readonly EMAIL_QUESTION_INDEX = 7;
-  private readonly SSN_QUESTION_INDEX = 8;
+  // Global indices after reordering
+  public readonly DOB_QUESTION_INDEX = 17; // Section 2, question 2
+  private readonly PHONE_QUESTION_INDEX = 18;
+  private readonly EMAIL_QUESTION_INDEX = 19;
+  private readonly SSN_QUESTION_INDEX = 20;
 
-  private readonly STATE_QUESTION_INDEX = 9;
-  public readonly ZIP_CODE_QUESTION_INDEX = 10;
-  private readonly CITY_QUESTION_INDEX = 11;
-  private readonly STREET_ADDRESS_INDEX = 12;
+  private readonly STATE_QUESTION_INDEX = 21;
+  public readonly ZIP_CODE_QUESTION_INDEX = 22;
+  private readonly CITY_QUESTION_INDEX = 23;
+  private readonly STREET_ADDRESS_INDEX = 24;
 
   get TERMS_QUESTION_INDEX() { return this.questions.length - 1; }
+
+  getGlobalIndex(sectionIndex: number, questionIndex: number): number {
+    return this.sections.slice(0, sectionIndex).reduce((acc, s) => acc + s.questions.length, 0) + questionIndex;
+  }
   private affId: string | null = null;
   private subAffId: string | null = null;
   private tid: string | null = null;
@@ -471,7 +489,7 @@ export class Loans implements OnInit {
         ((performance as any).navigation && (performance as any).navigation.type === 1);
       if (isReload) {
         try { sessionStorage.clear(); } catch {}
-        this.currentStep = 0;
+        this.currentSection = 0;
         this.answers = this.questions.map(q => q.type === 'dob' ? { dobMonth: '', dobDay: '', dobYear: '' } : (q.type === 'checkbox' ? true : ''));
         this.errorMessage = '';
         this.isSubmitted = false;
@@ -634,12 +652,12 @@ export class Loans implements OnInit {
   // ✅ Safe getter for DOB
   get dobAnswer(): DobAnswer {
     if (
-      typeof this.answers[this.currentStep] !== 'object' ||
-      !this.answers[this.currentStep]
+      typeof this.answers[this.DOB_QUESTION_INDEX] !== 'object' ||
+      !this.answers[this.DOB_QUESTION_INDEX]
     ) {
-      this.answers[this.currentStep] = { dobMonth: '', dobDay: '', dobYear: '' };
+      this.answers[this.DOB_QUESTION_INDEX] = { dobMonth: '', dobDay: '', dobYear: '' };
     }
-    return this.answers[this.currentStep] as DobAnswer;
+    return this.answers[this.DOB_QUESTION_INDEX] as DobAnswer;
   }
 
   validateDob(month: string, day: string, year: string) {
@@ -714,29 +732,29 @@ export class Loans implements OnInit {
     );
   }
 
-  onFieldInput(event: any) {
+  onFieldInput(event: any, questionIndex: number) {
     this.errorMessage = '';
-    if (this.isNumericStep(this.currentStep)) {
+    if (this.isNumericStep(questionIndex)) {
       const input = event.target as HTMLInputElement;
       const digitsOnly = input.value.replace(/[^0-9]/g, '');
       if (input.value !== digitsOnly) {
         input.value = digitsOnly;
-        this.answers[this.currentStep] = digitsOnly;
+        this.answers[questionIndex] = digitsOnly;
       }
     }
-    if (this.currentStep === 3 || this.currentStep === 4) {
+    if (questionIndex === 15 || questionIndex === 16) { // First and Last Name
       const input = event.target as HTMLInputElement;
       const lettersOnly = input.value.replace(/[^a-zA-Z\s]/g, '');
       if (input.value !== lettersOnly) {
         input.value = lettersOnly;
-        this.answers[this.currentStep] = lettersOnly;
+        this.answers[questionIndex] = lettersOnly;
       }
     }
   }
 
   // Next Pay Date helpers
-  private isNextPayDateStep(): boolean {
-    return (this.questions[this.currentStep]?.label || '') === 'Next Pay Date';
+  private isNextPayDateStep(index: number): boolean {
+    return (this.questions[index]?.label || '') === 'Next Pay Date';
   }
 
   private getPayFrequency(): string {
@@ -772,40 +790,35 @@ export class Loans implements OnInit {
     sessionStorage.setItem('loanForm', JSON.stringify(this.answers));
   }
 
-  isButtonQuestion(index: number): boolean {
-    const q = this.questions[index];
-    return !!(q.type === 'select' && q.options && q.options.length <= 15);
-  }
-
   selectOption(stepIndex: number, option: string) {
     this.answers[stepIndex] = option;
     this.errorMessage = '';
     this.saveProgress();
   }
 
-  private async validateCurrentStep(currentAnswer: any): Promise<boolean> {
-    if (this.currentStep === this.SSN_QUESTION_INDEX) {
+  private async validateQuestion(questionIndex: number, currentAnswer: any): Promise<boolean> {
+    if (questionIndex === this.SSN_QUESTION_INDEX) {
       if (typeof currentAnswer !== 'string' || !/^\d{4}$/.test(currentAnswer)) {
         this.errorMessage = 'Please enter the last 4 digits of your SSN.';
         return false;
       }
     }
 
-    if (this.currentStep === this.TERMS_QUESTION_INDEX) {
+    if (questionIndex === this.TERMS_QUESTION_INDEX) {
       if (currentAnswer !== true) {
         this.errorMessage = 'You must accept the User Terms & Conditions to proceed.';
         return false;
       }
     }
 
-    if (this.currentStep === this.DOB_QUESTION_INDEX) {
+    if (questionIndex === this.DOB_QUESTION_INDEX) {
       const dobAnswer = currentAnswer as DobAnswer;
       if (!this.validateDob(dobAnswer.dobMonth, dobAnswer.dobDay, dobAnswer.dobYear)) {
         return false;
       }
     }
 
-    if (this.currentStep === this.PHONE_QUESTION_INDEX) {
+    if (questionIndex === this.PHONE_QUESTION_INDEX) {
       const phone = (currentAnswer as string).replace(/\D/g, '');
       if (!/^\d{10}$/.test(phone)) {
         this.errorMessage = 'Please enter a valid 10-digit US phone number.';
@@ -818,7 +831,7 @@ export class Loans implements OnInit {
       }
     }
 
-    if (this.currentStep === this.EMAIL_QUESTION_INDEX) {
+    if (questionIndex === this.EMAIL_QUESTION_INDEX) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (typeof currentAnswer !== 'string' || !emailRegex.test(currentAnswer)) {
         this.errorMessage = 'Please enter a valid email address.';
@@ -832,7 +845,7 @@ export class Loans implements OnInit {
       }
     }
 
-    if (this.currentStep === 3 || this.currentStep === 4) {
+    if (questionIndex === 15 || questionIndex === 16) { // First and Last Name
       if (typeof currentAnswer !== 'string' || !/^[a-zA-Z\s]+$/.test(currentAnswer)) {
         this.errorMessage = 'Please enter only letters for the name.';
         return false;
@@ -842,85 +855,93 @@ export class Loans implements OnInit {
     return true;
   }
 
-  async nextStep() {
-    const currentQuestion = this.questions[this.currentStep];
-    const currentAnswer = this.answers[this.currentStep];
-
-    if (
-      currentQuestion.type === 'dob' &&
-      typeof currentAnswer !== 'string'
-    ) {
-      const dobAns = currentAnswer as DobAnswer;
-      if (!dobAns.dobMonth || !dobAns.dobDay || !dobAns.dobYear) {
-        this.errorMessage = 'Please complete your date of birth.';
-        return;
+  private async validateSection(sectionIndex: number): Promise<boolean> {
+    const section = this.sections[sectionIndex];
+    for (let i = 0; i < section.questions.length; i++) {
+      const question = section.questions[i];
+      const globalIndex = this.sections.slice(0, sectionIndex).reduce((sum, s) => sum + s.questions.length, 0) + i;
+      const answer = this.answers[globalIndex];
+      if (question.type === 'dob' &&
+          typeof answer !== 'string') {
+        const dobAns = answer as DobAnswer;
+        if (!dobAns.dobMonth || !dobAns.dobDay || !dobAns.dobYear) {
+          this.errorMessage = 'Please complete your date of birth.';
+          return false;
+        }
+      }
+      if (question.type !== 'checkbox' && (!answer || answer === '')) {
+        this.errorMessage = `Please fill the field: ${question.label}`;
+        return false;
+      }
+      if (!(await this.validateQuestion(globalIndex, answer))) {
+        return false;
       }
     }
+    return true;
+  }
 
-    if (currentQuestion.type !== 'checkbox' && (!currentAnswer || currentAnswer === '')) {
-      this.errorMessage = 'Please fill this field before proceeding!';
-      return;
-    }
+  async nextSection() {
+    if (!(await this.validateSection(this.currentSection))) return;
 
-    if (this.currentStep === this.ZIP_CODE_QUESTION_INDEX) {
-      this.isZipValidating = true;
-      try {
-        const zip = (currentAnswer as string).trim();
-        if (!/^\d{5}$/.test(zip)) {
-          this.errorMessage = 'Please enter a valid 5-digit US zip code.';
+    // Special handling for ZIP in personal details
+    if (this.currentSection === 2) { // Personal Details
+      const zipIndex = this.ZIP_CODE_QUESTION_INDEX;
+      const zipAnswer = this.answers[zipIndex];
+      if (zipAnswer) {
+        this.isZipValidating = true;
+        try {
+          const zip = (zipAnswer as string).trim();
+          if (!/^\d{5}$/.test(zip)) {
+            this.errorMessage = 'Please enter a valid 5-digit US zip code.';
+            this.isZipValidating = false;
+            return;
+          }
+
+          // First, check state via steermarketeer API
+          const stateResponse = await fetch(`https://steermarketeer.com/api/a9f3b2c1e7d4?zip=${zip}`);
+          const stateData = await stateResponse.json();
+          const apiStateName = stateData.state_name;
+
+          const selectedState = this.answers[this.STATE_QUESTION_INDEX];
+
+          if (apiStateName === 'Unknown') {
+            this.errorMessage = 'Invalid zip (Not US)';
+            this.isZipValidating = false;
+            return;
+          }
+
+          if (apiStateName !== selectedState) {
+            this.errorMessage = 'Invalid zip for selected state';
+            this.isZipValidating = false;
+            return;
+          }
+
+          // If state matches, proceed with zippopotam
+          const response = await fetch(`https://api.zippopotam.us/us/${zip}`);
+          if (!response.ok) throw new Error('Zip code not found or invalid.');
+
+          const data = await response.json();
+          if (!data.places || data.places.length === 0) {
+            throw new Error('Zip code not found or invalid.');
+          }
+
+          const place = data.places[0];
+          this.answers[this.CITY_QUESTION_INDEX] = place['place name'];
+
+          this.errorMessage = '';
+          this.saveProgress();
+          this.isZipValidating = false;
+        } catch (error: any) {
+          this.errorMessage = error.message;
           this.isZipValidating = false;
           return;
         }
-
-        // First, check state via steermarketeer API
-        const stateResponse = await fetch(`https://steermarketeer.com/api/a9f3b2c1e7d4?zip=${zip}`);
-        const stateData = await stateResponse.json();
-        const apiStateName = stateData.state_name;
-
-        const selectedState = this.answers[this.STATE_QUESTION_INDEX];
-
-        if (apiStateName === 'Unknown') {
-          this.errorMessage = 'Invalid zip (Not US)';
-          this.isZipValidating = false;
-          return;
-        }
-
-        if (apiStateName !== selectedState) {
-          this.errorMessage = 'Invalid zip for selected state';
-          this.isZipValidating = false;
-          return;
-        }
-
-        // If state matches, proceed with zippopotam
-        const response = await fetch(`https://api.zippopotam.us/us/${zip}`);
-        if (!response.ok) throw new Error('Zip code not found or invalid.');
-
-        const data = await response.json();
-        if (!data.places || data.places.length === 0) {
-          throw new Error('Zip code not found or invalid.');
-        }
-
-        const place = data.places[0];
-        this.answers[this.CITY_QUESTION_INDEX] = place['place name'];
-
-        this.errorMessage = '';
-        this.saveProgress();
-        this.currentStep++;
-        this.isZipValidating = false;
-        return;
-      } catch (error: any) {
-        this.errorMessage = error.message;
-        this.isZipValidating = false;
-        return;
       }
     }
-
-    const isValid = await this.validateCurrentStep(currentAnswer);
-    if (!isValid) return;
 
     this.errorMessage = '';
-    if (this.currentStep < this.questions.length - 1) {
-      if (this.currentStep === this.questions.length - 2) {
+    if (this.currentSection < this.sections.length - 1) {
+      if (this.currentSection === this.sections.length - 2) {
         this.isCountryValidating = true;
         const isUS = await this.checkCountry();
         this.isUSCitizen = isUS;
@@ -929,13 +950,13 @@ export class Loans implements OnInit {
         }
         this.isCountryValidating = false;
       }
-      this.currentStep++;
+      this.currentSection++;
       this.saveProgress();
     }
   }
 
-  prevStep() {
-    if (this.currentStep > 0) this.currentStep--;
+  prevSection() {
+    if (this.currentSection > 0) this.currentSection--;
   }
 
 async submitForm() {
@@ -945,7 +966,7 @@ async submitForm() {
   // ✅ Must accept T&C
   if (this.answers[this.TERMS_QUESTION_INDEX] !== true) {
     this.errorMessage = 'You must accept the User Terms & Conditions to submit.';
-    this.currentStep = this.TERMS_QUESTION_INDEX;
+    this.currentSection = this.sections.length - 1;
     this.isSubmitting = false;
     return;
   }
@@ -978,7 +999,17 @@ sessionStorage.setItem('universal_leadid', leadIdValue);
   });
   if (emptyIndex !== -1) {
     this.errorMessage = `Please fill all fields! Question ${emptyIndex + 1} is empty.`;
-    this.currentStep = emptyIndex;
+    // Find which section contains the empty question
+    let sectionIndex = 0;
+    let cumulative = 0;
+    for (let i = 0; i < this.sections.length; i++) {
+      cumulative += this.sections[i].questions.length;
+      if (emptyIndex < cumulative) {
+        sectionIndex = i;
+        break;
+      }
+    }
+    this.currentSection = sectionIndex;
     this.isSubmitting = false;
     return;
   }
@@ -1241,7 +1272,7 @@ sessionStorage.setItem('universal_leadid', leadIdValue);
 
 
   resetForm() {
-    this.currentStep = 0;
+    this.currentSection = 0;
     this.answers = this.questions.map(q =>
       q.type === 'dob' ? { dobMonth: '', dobDay: '', dobYear: '' } : ''
     );
@@ -1274,8 +1305,8 @@ sessionStorage.setItem('universal_leadid', leadIdValue);
   onEnter(event: any) {
     event.preventDefault();
     if (this.isSubmitting || this.isSubmitted || this.isZipValidating) return;
-    if (this.currentStep < this.questions.length - 1) {
-      this.nextStep();
+    if (this.currentSection < this.sections.length - 1) {
+      this.nextSection();
     } else {
       this.submitForm();
     }

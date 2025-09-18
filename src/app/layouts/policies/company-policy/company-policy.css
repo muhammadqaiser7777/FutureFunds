@@ -1,10 +1,10 @@
 /* Theme palette */
 :root{
-  --qcp-dark: #0e975c;
-  --qcp-green: #396C40;
-  --qcp-accent: #fda900;
-  --qcp-olive: #5E5831;
-  --qcp-teal: #4C6666;
+  --qcp-dark: #274c77;
+  --qcp-green: #274c77;
+  --qcp-accent: #a3cef1;
+  --qcp-olive: #6096ba;
+  --qcp-teal: #6096ba;
 }
 
 .policy-wrap{
@@ -55,7 +55,7 @@
   margin-top: 0.75rem;
   padding: 0.9rem;
   border-left: 4px solid var(--qcp-accent);
-  background: rgba(228,165,38,0.06);
+  background: rgba(163,206,241,0.06);
   border-radius: 8px;
 }
 

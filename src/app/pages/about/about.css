@@ -3,7 +3,7 @@
   flex-direction: column;
   min-height: 80vh;
   padding: 2rem;
-  background: #f9fafb;
+  background: #e7ecef;
 }
 
 .about-hero {
@@ -14,12 +14,12 @@
 .about-hero h1 {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #0e975c;
+  color: #274c77;
 }
 
 .about-hero p {
   font-size: 1.2rem;
-  color: #4C6666;
+  color: #6096ba;
   margin-top: 0.5rem;
 }
 
@@ -43,12 +43,12 @@
 }
 
 .about-card h2 {
-  color: #396C40;
+  color: #274c77;
   margin-bottom: 1rem;
 }
 
 .about-card p {
-  color: #333;
+  color: #274c77;
   line-height: 1.6;
 }
 
@@ -60,5 +60,5 @@
 .about-card ul li {
   margin-bottom: 0.5rem;
   font-size: 1rem;
-  color: #5E5831;
+  color: #6096ba;
 }

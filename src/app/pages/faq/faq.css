@@ -2,7 +2,7 @@
   max-width: 980px;
   margin: 2.5rem auto;
   padding: 1rem;
-  color: #0e975c;
+  color: #274c77;
 }
 
 .faq-hero {
@@ -11,10 +11,10 @@
 }
 .faq-hero h1 {
   font-size: 2rem;
-  color: #0e975c;
+  color: #274c77;
 }
 .faq-hero p {
-  color: #4C6666;
+  color: #6096ba;
   margin-top: 0.4rem;
 }
 
@@ -29,13 +29,13 @@
   width: 60%;
   padding: 0.6rem 0.8rem;
   border-radius: 8px;
-  border: 1px solid #4C6666;
+  border: 1px solid #6096ba;
   font-size: 1rem;
 }
 .search-box .clear {
   background: none;
-  border: 1px solid #396C40;
-  color: #396C40;
+  border: 1px solid #274c77;
+  color: #274c77;
   padding: 0.5rem 0.8rem;
   border-radius: 8px;
   cursor: pointer;
@@ -55,19 +55,19 @@
   box-shadow: 0 6px 18px rgba(17,38,29,0.04);
 }
 .faq-item .q {
-  color: #396C40;
+  color: #274c77;
   margin-bottom: 0.5rem;
   font-size: 1.05rem;
 }
 .faq-item .a {
-  color: #333;
+  color: #274c77;
   line-height: 1.6;
 }
 
 /* No results */
 .no-results {
   text-align: center;
-  color: #5E5831;
+  color: #6096ba;
   margin-top: 1rem;
 }
 

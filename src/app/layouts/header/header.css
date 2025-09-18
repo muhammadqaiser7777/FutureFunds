@@ -3,9 +3,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #0e975c; /* Dark Green */
+  background-color: #6096ba; /* Medium blue */
   padding: 0.8rem 2rem;
-  color: white;
+  color: #e7ecef;
 }
 
 /* Logo + Text */
@@ -13,13 +13,13 @@
   display: flex;
   align-items: center;
   text-decoration: none;
-  color: #fda900; /* Yellow/Orange highlight */
+  color: #256294; /* Light blue highlight */
   font-size: 1.4rem;
   font-weight: bold;
   transition: color 0.3s ease;
 }
 .logo:hover {
-  color: #396C40; /* Green hover */
+  color: #032449; /* Dark blue hover */
 }
 
 /* Right section aligned properly */
@@ -33,13 +33,13 @@
 .dropbtn {
   background: none;
   border: none;
-  color: white;
+  color: #e7ecef;
   font-size: 1rem;
   cursor: pointer;
   transition: color 0.3s ease;
 }
 .dropbtn:hover {
-  color: #fda900; /* Yellow/Orange hover */
+  color: #a3cef1; /* Light blue hover */
 }
 
 /* Dropdown content */
@@ -50,7 +50,7 @@
   position: absolute;
   right: 0; /* align dropdown to the button */
   top: 100%;
-  background-color: #ffffff;
+  background-color: #e7ecef;
   min-width: 180px;
   box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
   z-index: 1000;
@@ -58,21 +58,21 @@
   border-radius: 6px;
 }
 .dropdown-content a {
-  color: #0e975c;
+  color: #274c77;
   padding: 0.6rem 1rem;
   display: block;
   text-decoration: none;
   transition: background 0.3s ease, color 0.3s ease;
 }
 .dropdown-content a:hover {
-  background-color: #fda900; /* Highlight */
-  color: #fff;
+  background-color: #a3cef1; /* Highlight */
+  color: #274c77;
 }
 
 /* Get Loan button */
 .apply-btn {
-  background-color: #396C40; /* Green */
-  color: #fff;
+  background-color: #274c77; /* Dark blue */
+  color: #e7ecef;
   padding: 0.5rem 1.2rem;
   border-radius: 8px;
   font-weight: 600;
@@ -80,8 +80,8 @@
   transition: background 0.3s ease;
 }
 .apply-btn:hover {
-  background-color: #fda900; /* Yellow/Orange hover */
-  color: #0e975c;
+  background-color: #a3cef1; /* Light blue hover */
+  color: #274c77;
 }
 
 
