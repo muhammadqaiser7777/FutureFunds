@@ -1,0 +1,124 @@
+/* General header */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0e975c; /* Dark Green */
+  padding: 0.8rem 2rem;
+  color: white;
+}
+
+/* Logo + Text */
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #fda900; /* Yellow/Orange highlight */
+  font-size: 1.4rem;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+.logo:hover {
+  color: #396C40; /* Green hover */
+}
+
+/* Right section aligned properly */
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem; /* adds spacing between More & Get Loan */
+}
+
+/* Dropdown button */
+.dropbtn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.dropbtn:hover {
+  color: #fda900; /* Yellow/Orange hover */
+}
+
+/* Dropdown content */
+.dropdown {
+  position: relative;
+}
+.dropdown-content {
+  position: absolute;
+  right: 0; /* align dropdown to the button */
+  top: 100%;
+  background-color: #ffffff;
+  min-width: 180px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1000;
+  margin-top: 0.5rem;
+  border-radius: 6px;
+}
+.dropdown-content a {
+  color: #0e975c;
+  padding: 0.6rem 1rem;
+  display: block;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.dropdown-content a:hover {
+  background-color: #fda900; /* Highlight */
+  color: #fff;
+}
+
+/* Get Loan button */
+.apply-btn {
+  background-color: #396C40; /* Green */
+  color: #fff;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+.apply-btn:hover {
+  background-color: #fda900; /* Yellow/Orange hover */
+  color: #0e975c;
+}
+
+
+.logo{
+  height: 75px;
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    left: 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .right-section {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dropdown-content {
+    right: auto;
+    left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    padding: 0.5rem 1rem;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  .apply-btn {
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+  }
+}
