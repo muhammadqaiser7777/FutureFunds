@@ -44,6 +44,7 @@
                   [placeholder]="question.placeholder || ''"
                   [attr.maxlength]="question.maxLength ? question.maxLength : null"
                   (input)="onFieldInput($event, getGlobalIndex(currentSection, i))"
+                  (keydown)="onKeyDown($event, getGlobalIndex(currentSection, i))"
                   [ngModelOptions]="{standalone: true}"
                   [disabled]="isSubmitting || isSubmitted ||
                   (getGlobalIndex(currentSection, i) === ZIP_CODE_QUESTION_INDEX && isZipValidating)"

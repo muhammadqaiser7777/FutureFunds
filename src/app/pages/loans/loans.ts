@@ -742,12 +742,13 @@ export class Loans implements OnInit {
         this.answers[questionIndex] = digitsOnly;
       }
     }
-    if (questionIndex === 15 || questionIndex === 16) { // First and Last Name
-      const input = event.target as HTMLInputElement;
-      const lettersOnly = input.value.replace(/[^a-zA-Z\s]/g, '');
-      if (input.value !== lettersOnly) {
-        input.value = lettersOnly;
-        this.answers[questionIndex] = lettersOnly;
+  }
+
+  onKeyDown(event: KeyboardEvent, questionIndex: number) {
+    if (questionIndex === 17 || questionIndex === 18) { // First and Last Name
+      const allowedKeys = ['Backspace', 'Delete', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+      if (!/[a-zA-Z\s]/.test(event.key) && !allowedKeys.includes(event.key)) {
+        event.preventDefault();
       }
     }
   }
@@ -845,7 +846,7 @@ export class Loans implements OnInit {
       }
     }
 
-    if (questionIndex === 15 || questionIndex === 16) { // First and Last Name
+    if (questionIndex === 17 || questionIndex === 18) { // First and Last Name
       if (typeof currentAnswer !== 'string' || !/^[a-zA-Z\s]+$/.test(currentAnswer)) {
         this.errorMessage = 'Please enter only letters for the name.';
         return false;
